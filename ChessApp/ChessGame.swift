@@ -79,4 +79,26 @@ class ChessGame {
         guard row >= 0, row < 8, col >= 0, col < 8 else { return nil }
         return board[row][col]
     }
+    
+    func movePiece(from start: (row: Int, col: Int), to end: (row: Int, col: Int)) -> Bool {
+        // get piece to move
+        guard let piece = getPiece(at: start.row, col: start.col) else { return false }
+        
+        // make sure its the current player's turn
+        guard piece.color == currentPlayer else { return false }
+        
+        // remove piece from start position
+        board[start.row][start.col] = nil
+        
+        // place piece at end position
+        var movedPiece = piece
+        movedPiece.position = (row: end.row, col: end.col)
+        board[end.row][end.col] = movedPiece
+        
+        // switch player
+        currentPlayer = currentPlayer == .white ? .black : .white
+        
+        return true
+        
+    }
 }
